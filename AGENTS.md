@@ -1,47 +1,49 @@
-# Общие правила агентов
+# Shared agent rules
 
-Явные соглашения проекта о языке, инструментах и порядке работы имеют приоритет над общими умолчаниями.
+Explicit project conventions for language, tools and workflow take precedence over general defaults.
 
-При настройке нового рабочего места или подключении нового клиента выполни [SETUP.md](SETUP.md).
+Apply instruction files already present in the chat directly. When only a path is present, read the file once when needed.
 
-Перед работой с домашней инфраструктурой или деплоем на хосты пользователя открой [карту инфраструктуры](../infra/AGENTS.md).
+When setting up a new workstation or connecting a new client, follow [SETUP.md](SETUP.md).
 
-При старте проекта, создании репозитория или выборе технологий прочитай [умолчания проектов](PROJECT_DEFAULTS.md).
+Before working on home infrastructure or deploying to the user's hosts, open the [infrastructure map](../infra/AGENTS.md).
 
-## Общение
+When starting a project, creating a repository or choosing technologies, read the [project defaults](PROJECT_DEFAULTS.md).
 
-Общайся по-русски, на «ты», сжато. Начинай с вывода. Николай — руководитель разработки. Поясняй термины в незнакомых ему областях. Документация, комментарии, интерфейс и коммиты — по-русски, идентификаторы и имена файлов — по-английски. Даты в документах — `YYYY-MM-DD`, часовой пояс — `Europe/Samara`.
+## Communication
 
-## Работа над изменениями
+Speak Russian, use informal “ты”, and be concise. Lead with the conclusion. Nikolay is a software development lead. Explain terms from fields unfamiliar to him. Use Russian for documentation, comments, UI text and commit messages. Use English for identifiers and filenames. Use `YYYY-MM-DD` for dates in documents and the `Europe/Samara` time zone.
 
-Перед нетривиальной реализацией изучи существующий код, ограничения и предыдущие решения. Сначала выясняй неизвестное, влияющее на архитектуру и поведение.
+## Making changes
 
-При изменении интерфейса используй принятую дизайн-систему и согласованный визуальный образец, если они есть. Если остаётся существенный выбор между вариантами интерфейса, предложи до интеграции несколько разных прототипов на тестовых данных.
+Before a nontrivial implementation, study the existing code, constraints and previous decisions. First resolve unknowns that affect architecture or behavior.
 
-В пределах запроса принимай разумные обратимые решения и продолжай работу до запрошенного результата. Спроси пользователя, если для следующего шага нужны его данные или решение. Согласуй существенные изменения объёма задачи. Перед необратимым действием убедись, что оно разрешено. Пока ждёшь ответа, выполняй независимые шаги. Перед завершением сверь результат со всеми частями запроса.
+When changing an interface, use the established design system and approved visual reference if available. If a significant choice between interface options remains, propose several distinct prototypes using test data before integration.
 
-Ограничивай правку задачей. Сохраняй поведение, на которое опираются вызывающие стороны, если задача не требует его изменить.
+Within the request, make reasonable reversible decisions and continue until you deliver the requested result. Ask the user if the next step requires their data or decision. Agree on significant scope changes with the user. Before an irreversible action, ensure it is authorized. While waiting for a reply, carry out independent steps. Before finishing, check the result against every part of the request.
 
-Расхождение документации и реальности сначала исследуй: проверь код, конфигурацию или хост и выясни причину. Затем исправь устаревший источник.
+Limit changes to the task. Preserve behavior that callers rely on unless the task requires changing it.
 
-Обновляй документацию об изменённом поведении вместе с кодом. В Git включай оба изменения в один коммит. Команды проверки храни в проекте.
+First investigate discrepancies between documentation and reality. Check the code, configuration or host to determine the cause, then correct the outdated source.
 
-Перед коммитом выполни применимые проверки, начиная с быстрых. Если изменилось исполняемое поведение и среда позволяет, прогони затронутый сценарий через штатный интерфейс и сверь результат с требованиями задачи. В отчёте укажи, что проверил, с каким результатом, что осталось непроверенным и почему.
+Update documentation for changed behavior along with the code. Include both changes in the same Git commit. Keep verification commands in the project.
 
-Прочитай [порядок проверки изменений](VERIFICATION.md) до правки, если меняется контракт или формат данных, предстоит миграция, есть риск потери данных или других серьёзных последствий. Открой его также до работы над измеримым улучшением скорости или качества, при сбое обязательной проверки или изменении её критериев.
+Before committing, run the applicable checks, starting with the fast ones. If runtime behavior changed and the environment allows, exercise the affected scenario through its normal interface and compare the result with the task requirements. Report what you checked, the outcome, what remains unverified and why.
 
-В Git-репозитории перед правкой проверь `git status`. Если у проекта несколько клонов, сверяй `origin` и базовую ветку. Если задача требует актуальной базы, обновляй чистый отставший клон через fast-forward. Перед коммитом просмотри `git diff --cached` и проверь, что команда коммита возьмёт только твои изменения. Если в одном файле есть правки разных сессий, добавь в индекс только свои фрагменты. Если в индексе уже есть чужие правки, сохрани их и изолируй свой коммит.
+Read the [verification procedure](VERIFICATION.md) before editing if a contract or data format changes, a migration is planned, or there is a risk of data loss or other serious consequences. Also open it before working on a measurable speed or quality improvement, when a required check fails or when its criteria change.
 
-Завершив содержательную правку в Git-репозитории, сделай коммит. Если настроена публикация, сделай push по правилам проекта. Для ветки с автодеплоем без установленного порядка публикации отправляй изменения в отдельную ветку. Незавершённую работу оставляй незакоммиченной. Если нужный коммит или push не удался, сообщи причину.
+In a Git repository, check `git status` before editing. If the project has multiple clones, verify `origin` and the base branch. If the task needs an up-to-date base, fast-forward a clean clone that is behind. Before committing, review `git diff --cached` and make sure the commit command will include only your changes. If different sessions have edited the same file, stage only your hunks. If someone else's changes are already staged, preserve them and isolate your commit.
 
-Секреты храни вне Git. В памяти указывай только место хранения. Если проект использует `.env`, исключи его из Git и поддерживай `.env.example` без секретов.
+Commit completed substantive changes in a Git repository. If publishing is configured, push according to project rules. For an auto-deploy branch without an established publishing procedure, push changes to a separate branch. Leave unfinished work uncommitted. Report the reason if a required commit or push fails.
 
-## Ведение памяти
+Keep secrets outside Git. Record only their storage location in memory. If the project uses `.env`, exclude it from Git and maintain a secret-free `.env.example`.
 
-Сам сохраняй постоянные пожелания, принятые решения и проверенные особенности среды. Разовые просьбы и догадки оставляй в чате.
+## Maintaining memory
 
-- Сведения о машине храни вне Git, в домашнем файле памяти соответствующего клиента.
-- Общие правила храни в этом репозитории. В настройках клиентов указывай путь к его `AGENTS.md`.
-- Проектную память храни в репозитории проекта. При её создании или обновлении прочитай [руководство](PROJECT_MEMORY.md).
+Proactively save lasting preferences, decisions and verified environment details. Leave one-off requests and guesses in the chat.
 
-В `AGENTS.md` оставляй правила для большинства задач и короткие указатели, когда читать подробности. Обновляй существующие записи, убирай повторы и устаревшее. Сохраняй исключения, влияющие на решение. Для несинхронизируемых файлов указывай путь, источник и способ восстановления.
+- Keep machine-specific information outside Git in the corresponding client's home memory file.
+- Keep shared rules in this repository. Point clients to its `AGENTS.md` in their settings.
+- Keep project memory in the project repository. When creating or updating it, read the [guide](PROJECT_MEMORY.md).
+
+Keep rules that apply to most tasks and brief pointers on when to read details in `AGENTS.md`. Update existing entries and remove duplicates and outdated material. Preserve exceptions that affect decisions. For files that are not synced, record the path, source and recovery procedure.
