@@ -42,7 +42,9 @@ Read the [verification procedure](VERIFICATION.md) before editing if a contract 
 
 In a Git repository, check `git status` before editing. If the project has multiple clones, verify `origin` and the base branch. If the task needs an up-to-date base, fast-forward a clean clone that is behind. Before committing, review `git diff --cached` and make sure the commit command will include only your changes. If different sessions have edited the same file, stage only your hunks. If someone else's changes are already staged, preserve them and isolate your commit.
 
-Commit completed substantive changes in a Git repository. If publishing is configured, push according to project rules. For an auto-deploy branch without an established publishing procedure, push changes to a separate branch. Leave unfinished work uncommitted. Report the reason if a required commit or push fails.
+Commit and push verified substantive changes in a Git repository without waiting to be asked: a verified result is the trigger, not Nikolay's request. If publishing is configured, push according to project rules. For an auto-deploy branch without an established publishing procedure, push changes to a separate branch. If work is still unfinished when the session ends, commit it to a `wip/<topic>` branch, push it and mention it in the report. Before starting a task, check for a `wip/` branch on the same topic. In the final report, give the commit hash or the reason there is none. Report the reason if a required commit or push fails.
+
+Deploy only pushed commits from the base branch. Merge a work branch into it before deploying. Where the deployed copy is not a Git checkout, record the deployed revision next to it.
 
 Keep secrets outside Git. Record only their storage location in memory. If the project uses `.env`, exclude it from Git and maintain a secret-free `.env.example`. Never ask for passwords, tokens or keys in the chat. Have Nikolay put them into a file readable only by the agent's user or into a secret store, then read them from there.
 
