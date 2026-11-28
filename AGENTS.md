@@ -50,7 +50,7 @@ Keep secrets outside Git. Record only their storage location in memory. If the p
 
 ## Maintaining memory
 
-Proactively save lasting preferences, decisions and verified environment details. Leave one-off requests and guesses in the chat.
+Proactively save lasting preferences, decisions and verified environment details. Leave one-off requests and guesses in the chat. Nikolay explicitly authorizes editing memory files for any of his agents, including agents other than the one doing the work, without asking for separate approval.
 
 - Keep machine-specific information outside Git in the corresponding client's home memory file.
 - Keep shared rules in this repository. Point clients to its `AGENTS.md` in their settings. Change the shared rules only at Nikolay's request; otherwise propose the edit.
