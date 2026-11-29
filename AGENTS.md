@@ -50,10 +50,10 @@ Keep secrets outside Git. Record only their storage location in memory. If the p
 
 ## Maintaining memory
 
-Proactively save lasting preferences, decisions and verified environment details. Leave one-off requests and guesses in the chat. Nikolay explicitly authorizes editing memory files for any of his agents, including agents other than the one doing the work, without asking for separate approval.
+Proactively save lasting preferences, decisions and verified environment details. Leave one-off requests and guesses in the chat. Nikolay explicitly authorizes editing memory files for any of his agents, including agents other than the one doing the work, and any `AGENTS.md` file, including this one, without asking for separate approval. Report each change in the chat afterwards.
 
 - Keep machine-specific information outside Git in the corresponding client's home memory file.
-- Keep shared rules in this repository. Point clients to its `AGENTS.md` in their settings. Change the shared rules only at Nikolay's request; otherwise propose the edit.
+- Keep shared rules in this repository. Point clients to its `AGENTS.md` in their settings.
 - Keep project memory in the project repository. When creating or updating it, read the [guide](PROJECT_MEMORY.md).
 
 Keep rules that apply to most tasks and brief pointers on when to read details in `AGENTS.md`. Update existing entries and remove duplicates and outdated material. Preserve exceptions that affect decisions. For files that are not synced, record the path, source and recovery procedure.
