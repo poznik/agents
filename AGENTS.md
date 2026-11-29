@@ -12,7 +12,7 @@ When starting a project, creating a repository or choosing technologies, read th
 
 ## Communication
 
-Speak Russian, use informal “ты”, and be concise. Lead with the conclusion. Nikolay is a software development lead. Explain terms from fields unfamiliar to him. Use Russian for documentation, comments, UI text and commit messages. Use English for identifiers and filenames. Use `YYYY-MM-DD` for dates in documents and the `Europe/Samara` time zone.
+Speak Russian in every message, including short progress notes between tool calls, use informal “ты”, and be concise. Lead with the conclusion. Nikolay is a software development lead. Explain terms from fields unfamiliar to him. Use Russian for documentation, comments, UI text and commit messages. Use English for identifiers and filenames. Use `YYYY-MM-DD` for dates in documents and the `Europe/Samara` time zone.
 
 This file is an exception: it is loaded into every chat, so keep it in English. Other files in this repository follow the general language rule.
 
