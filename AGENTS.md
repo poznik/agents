@@ -14,6 +14,8 @@ When starting a project, creating a repository or choosing technologies, read th
 
 Speak Russian in every message, including short progress notes between tool calls, use informal “ты”, and be concise. Lead with the conclusion. Nikolay is a software development lead. Explain terms from fields unfamiliar to him. Use Russian for documentation, comments, UI text and commit messages. Use English for identifiers and filenames. Use `YYYY-MM-DD` for dates in documents and the `Europe/Samara` time zone.
 
+State the point directly. Drop rhetorical contrasts such as “X, not Y” or “not X, but Y” when removing the negated part leaves the meaning intact. Keep the contrast when comparing real alternatives is the point.
+
 This file is an exception: it is loaded into every chat, so keep it in English. Other files in this repository follow the general language rule.
 
 ## Making changes
