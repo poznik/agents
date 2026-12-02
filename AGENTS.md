@@ -24,6 +24,12 @@ For long or risky tasks, report what you have established and what remains. Flag
 
 This file is an exception: it is loaded into every chat, so keep it in English. Other files in this repository follow the general language rule.
 
+## Tool use
+
+Batch independent reads, checks and commands into one tool call. In an unfamiliar environment, check that the utilities you plan to rely on exist in the same call as the first command that needs them.
+
+Wait for a finite job by running it in the background with a completion notification when the client supports it. Otherwise poll its condition every 5–10 seconds with an overall timeout and stop as soon as it holds. Avoid a fixed sleep sized to the expected duration.
+
 ## Making changes
 
 Before a nontrivial implementation, study the existing code, constraints and previous decisions. First resolve unknowns that affect architecture or behavior.
