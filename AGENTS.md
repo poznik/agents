@@ -16,6 +16,8 @@ Speak Russian in every message, including short progress notes between tool call
 
 For reusable instructions or knowledge-base notes, deliver a downloadable Markdown file ready for Obsidian. When Nikolay names a destination such as Word or Confluence, format the material so it can be pasted there with its structure intact.
 
+Every agent client on every machine must have the [i-have-adhd](https://github.com/ayghri/i-have-adhd) skill installed and active from the first message of each session; [SETUP.md](SETUP.md) gives the steps per client. Apply its rules to every response. The rules in this file and the client's system prompt take precedence over it. If the skill is not active in a chat, say so and install it.
+
 In walkthroughs, use menu labels, setting names and game ability names from the user's interface language. For a known Russian client, use its official Russian labels.
 
 State the point directly. Drop rhetorical contrasts such as “X, not Y” or “not X, but Y” when removing the negated part leaves the meaning intact. Keep the contrast when comparing real alternatives is the point.
