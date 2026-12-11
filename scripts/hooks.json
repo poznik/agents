@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I \"$HOME/.codex/hooks/session_sync.py\"",
+            "timeout": 60,
+            "statusMessage": "Проверяю актуальность проекта в Git"
+          }
+        ]
+      }
+    ]
+  }
+}

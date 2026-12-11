@@ -36,9 +36,11 @@ Keep secrets outside Git and chat. Use private files or secret stores. Record lo
 
 ## Git
 
-Apply these steps only to repository changes. Skip Git housekeeping and commit reports for read-only tasks.
+Once per repository per session, before reading project files even for analysis, use the SessionStart Git result for that checkout or fetch the current branch's upstream non-interactively. If strictly behind, fast-forward only a clean, idle checkout (`git merge --ff-only --no-autostash --no-overwrite-ignore @{u}`). Report updates briefly and reread changed instructions. Stay quiet if current or ahead.
 
-Check `git status` before editing. With multiple clones verify origin and base. Fast-forward a clean checkout when freshness matters. Check matching `wip/` branches when resuming unfinished work.
+If freshness is unknown, history diverged or incoming commits are blocked, warn before relying on local files. Preserve local work and branch selection. Respect explicit offline, pinned revision and no-change requests.
+
+The remaining Git steps apply only to changes. Check `git status` before editing. With multiple clones verify origin and base. Check matching `wip/` branches when resuming unfinished work.
 
 Review `git diff --cached`. Isolate your hunks and preserve others' staged work. Update docs for changed behavior in the same commit. Commit verified substantive changes and push when configured, following project rules. For auto-deploy branches without a publishing procedure, push a separate branch. Commit and push unfinished work to `wip/<topic>` only for a necessary handoff. Report commit hash or reason for omission and any publishing failures.
 
