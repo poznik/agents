@@ -16,7 +16,7 @@ Speak Russian in every message, including short progress notes between tool call
 
 For reusable instructions or knowledge-base notes, deliver a downloadable Markdown file ready for Obsidian. When Nikolay names a destination such as Word or Confluence, format the material so it can be pasted there with its structure intact.
 
-Every agent client on every machine must have the [i-have-adhd](https://github.com/ayghri/i-have-adhd) skill installed and active from the first message of each session; [SETUP.md](SETUP.md) gives the steps per client. Apply its rules to every response. The rules in this file and the client's system prompt take precedence over it. If the skill is not active in a chat, say so and install it.
+Every agent client on every machine must have the [i-have-adhd](https://github.com/ayghri/i-have-adhd) skill installed and active from the first message of each session; [SETUP.md](SETUP.md) gives the steps per client. Apply its rules to every response. The rules in this file and the client's system prompt take precedence over it. The skill is active when its rules or the "Output style" block from the client's memory file are already in the context; do not open skill or plugin files to check. If neither is there, say so and install it.
 
 In walkthroughs, use menu labels, setting names and game ability names from the user's interface language. For a known Russian client, use its official Russian labels.
 
@@ -29,6 +29,10 @@ This file is an exception: it is loaded into every chat, so keep it in English. 
 ## Tool use
 
 Batch independent reads, checks and commands into one tool call. In an unfamiliar environment, check that the utilities you plan to rely on exist in the same call as the first command that needs them.
+
+Every token that enters the context is re-read on each later model call, so keep tool output small. Search with limits: a path, `rg -l` first, `-m N`, a capped line count. Then read the matching section of a file rather than the whole file. In a large reference, find the section by its headings. Do not dump third-party sources, logs or data files into the context.
+
+Keep sessions short: one task per session. When a task is done or the context grows past about 120K tokens, save the state in a commit, a `wip/` branch or the task file and continue in a fresh session; where the client cannot start one, suggest it to Nikolay. Hand wide exploration of unfamiliar code to a subagent and ask it for a brief report.
 
 Wait for a finite job by running it in the background with a completion notification when the client supports it. Otherwise poll its condition every 5–10 seconds with an overall timeout and stop as soon as it holds. Avoid a fixed sleep sized to the expected duration.
 
