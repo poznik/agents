@@ -30,9 +30,9 @@ This file is an exception: it is loaded into every chat, so keep it in English. 
 
 Batch independent reads, checks and commands into one tool call. In an unfamiliar environment, check that the utilities you plan to rely on exist in the same call as the first command that needs them.
 
-Every token that enters the context is re-read on each later model call, so keep tool output small. Search with limits: a path, `rg -l` first, `-m N`, a capped line count. Then read the matching section of a file rather than the whole file. In a large reference, find the section by its headings. Do not dump third-party sources, logs or data files into the context.
+Large context degrades attention, and every extra model call costs a round trip, so minimize both. Search with limits: a path, `-m N`, a capped line count. Read a file under about 500 lines whole in one call; in a larger file or reference, find the section by its headings and read that. Do not dump third-party sources, logs or data files into the context.
 
-Keep sessions short: one task per session. When a task is done or the context grows past about 120K tokens, save the state in a commit, a `wip/` branch or the task file and continue in a fresh session; where the client cannot start one, suggest it to Nikolay. Hand wide exploration of unfamiliar code to a subagent and ask it for a brief report.
+Keep sessions to one task. When a task is done, suggest a fresh session for the next one. In a client without automatic context compaction, once the context grows past about 120K tokens, save the state in a commit, a `wip/` branch or the task file and continue in a fresh session. Use a subagent for exploration only when the client's rules allow it and the search would otherwise pull tens of thousands of tokens of raw output into the context; ask it for a brief report.
 
 Wait for a finite job by running it in the background with a completion notification when the client supports it. Otherwise poll its condition every 5–10 seconds with an overall timeout and stop as soon as it holds. Avoid a fixed sleep sized to the expected duration.
 
@@ -62,7 +62,7 @@ Update documentation for changed behavior along with the code. Include both chan
 
 Before committing, run the applicable checks, starting with the fast ones. If runtime behavior changed and the environment allows, exercise the affected scenario through its normal interface and compare the result with the task requirements. Report what you checked, the outcome, what remains unverified and why.
 
-Read the [verification procedure](VERIFICATION.md) before editing if a contract or data format changes, a migration is planned, or there is a risk of data loss or other serious consequences. Also open it before working on a measurable speed or quality improvement, when a required check fails or when its criteria change.
+Read the [verification procedure](VERIFICATION.md) before editing if a contract or data format changes, a migration is planned, or there is a risk of data loss or other serious consequences. Also open it before working on a measurable speed or quality improvement or when a check's criteria change. When a required check fails, read only its "Сбои проверок" section.
 
 In a Git repository, check `git status` before editing. If the project has multiple clones, verify `origin` and the base branch. If the task needs an up-to-date base, fast-forward a clean clone that is behind. Before committing, review `git diff --cached` and make sure the commit command will include only your changes. If different sessions have edited the same file, stage only your hunks. If someone else's changes are already staged, preserve them and isolate your commit.
 
