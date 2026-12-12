@@ -1,6 +1,5 @@
 """Два клона и локальный сервер Git, без сети и пользовательской конфигурации."""
 
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -8,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
+from scripts.session_sync import acquire_lock
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "session_sync.py"
@@ -18,11 +19,13 @@ class SessionSync(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         home = Path(temp.name).resolve()
-        self.env = dict(HOME=str(home), PATH=os.environ["PATH"], GIT_CONFIG_NOSYSTEM="1",
+        self.env = dict(HOME=str(home), USERPROFILE=str(home), PATH=os.environ["PATH"], GIT_CONFIG_NOSYSTEM="1",
                         GIT_AUTHOR_NAME="Test", GIT_COMMITTER_NAME="Test",
                         GIT_AUTHOR_EMAIL="test@example.org", GIT_COMMITTER_EMAIL="test@example.org")
+        if os.name == "nt":
+            self.env["SystemRoot"] = os.environ["SystemRoot"]
         self.pc = home / "pc"
-        self.mac = home / "code" / "project with spaces"
+        self.mac = home / "code" / "проект with spaces"
         self.mac.parent.mkdir()
         self.git(home, "init", "-b", "main", "pc")
         (self.pc / ".gitignore").write_text(".env\n")
@@ -32,7 +35,7 @@ class SessionSync(unittest.TestCase):
 
     def git(self, repo, *args):
         return subprocess.run(["git", *args], cwd=repo, env=self.env, check=True,
-                              capture_output=True, text=True).stdout.strip()
+                              capture_output=True, encoding="utf-8").stdout.strip()
 
     def commit(self, repo, text):
         (repo / "AGENTS.md").write_text(text)
@@ -42,8 +45,9 @@ class SessionSync(unittest.TestCase):
     def invoke(self, cwd=None, source="startup"):
         cwd = cwd or self.mac
         event = dict(hook_event_name="SessionStart", source=source, cwd=str(cwd))
-        result = subprocess.run([sys.executable, "-I", str(SCRIPT)], cwd=cwd, env=self.env,
-                                input=json.dumps(event), check=True, capture_output=True, text=True)
+        result = subprocess.run([sys.executable, "-I", "-X", "utf8", str(SCRIPT)], cwd=cwd, env=self.env,
+                                input=json.dumps(event, ensure_ascii=False), check=True,
+                                capture_output=True, encoding="utf-8")
         return json.loads(result.stdout) if result.stdout else {}
 
     def blocked(self):
@@ -78,6 +82,12 @@ class SessionSync(unittest.TestCase):
         self.assertEqual((self.mac / "AGENTS.md").read_text(), "edited")
         self.assertEqual(self.git(self.mac, "show", ":draft"), "local")
 
+    @unittest.skipUnless(os.name == "nt", "Поиск git.exe в Windows")
+    def test_project_executable_is_ignored(self):
+        (self.mac / "git.exe").write_bytes(b"")
+        context = self.invoke()["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("Входящих коммитов нет", context)
+
     def test_ignored_collision(self):
         (self.mac / ".env").write_text("local")
         (self.pc / ".env").write_text("remote")
@@ -109,8 +119,9 @@ class SessionSync(unittest.TestCase):
 
     def test_in_progress_and_parallel(self):
         self.commit(self.pc, "incoming")
-        with (self.mac / ".git" / "session-sync.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+        with (self.mac / ".git" / "session-sync.lock").open("ab") as lock:
+            acquire_lock(lock)
+            self.assertIn("Уже идёт", self.invoke()["systemMessage"])
             self.blocked()
         (self.mac / ".git" / "MERGE_HEAD").write_text(self.base + "\n")
         self.blocked()

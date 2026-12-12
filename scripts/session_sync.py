@@ -1,11 +1,25 @@
-"""Проверка проекта при запуске локальной сессии Codex на macOS."""
+"""Проверка проекта при запуске локальной сессии Codex на macOS и Windows."""
 
-import fcntl
+from functools import cache
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+
+
+def acquire_lock(lock):
+    # Обе ОС снимают блокировку при закрытии файла, в том числе при сбое.
+    if os.name == "nt":
+        import msvcrt
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except PermissionError as error:
+            raise BlockingIOError from error
+    else:
+        import fcntl
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 def report(root, message, warning=False):
@@ -16,11 +30,23 @@ def report(root, message, warning=False):
     print(json.dumps(result, ensure_ascii=False))
 
 
+@cache
+def git_executable():
+    # Windows может искать git.exe в каталоге проекта раньше PATH.
+    if os.name != "nt":
+        return "git"
+    for directory in os.get_exec_path():
+        path = Path(directory) / "git.exe"
+        if path.is_absolute() and path.is_file():
+            return str(path)
+    raise FileNotFoundError("git.exe")
+
+
 def git(*args, timeout=5):
     return subprocess.run(
-        ["git", "-c", "credential.interactive=false", *args],
+        [git_executable(), "-c", "credential.interactive=false", *args],
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        check=True, timeout=timeout, text=True, errors="replace",
+        check=True, timeout=timeout, encoding="utf-8", errors="replace",
         env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "/usr/bin/false",
              "GIT_SSH_COMMAND": "ssh -o BatchMode=yes", "GCM_INTERACTIVE": "never"},
     ).stdout.rstrip("\n")
@@ -88,8 +114,8 @@ def main():
         if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
             return report(root, "Git не проверен. Корень репозитория не совпал с каталогом проекта.", True)
         git_dir = Path(git("rev-parse", "--absolute-git-dir"))
-        with (git_dir / "session-sync.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with (git_dir / "session-sync.lock").open("ab") as lock:
+            acquire_lock(lock)
             sync(root, git_dir)
     except BlockingIOError:
         report(root, "Уже идёт синхронизация Git. Проверь результат перед работой.", True)
