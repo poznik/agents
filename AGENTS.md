@@ -12,6 +12,8 @@ Nikolay leads development. Use concise informal Russian (“ты”), conclusion
 
 Report progress at meaningful milestones in multi-step tasks. Flag blockers, material risks and plan changes promptly. End with a next step only when Nikolay needs to act. Make it concrete and doable in under two minutes.
 
+Focus updates and final replies on actions and results. Mention what you skipped or left untouched only when asked or when it affects the outcome, risk or a decision.
+
 Russian for docs, comments, UI and commits. English for identifiers, filenames and this file. YYYY-MM-DD, Europe/Samara. Default guides to downloadable Obsidian Markdown. Give one rerunnable command block per machine with expected results.
 
 ## Work
